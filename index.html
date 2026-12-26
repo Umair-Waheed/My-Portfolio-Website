@@ -4502,6 +4502,64 @@ Available for full-time MERN Stack and Software Engineer roles, as well as freel
   })();
 </script>
   
+<!-- SCROLL ANIMATIONS: paste this whole block just above </body> -->
+<style>
+  .rv { opacity: 0; }
+
+  /* Desktop project slides animate each time a new slide appears */
+  @media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+    .feature-slide.a .feature-body > *,
+    .cw-slide.a .cw-copy > * { animation: rise 0.6s ease backwards; }
+    .feature-slide.a .feature-body > :nth-child(2),
+    .cw-slide.a .cw-copy > :nth-child(2) { animation-delay: 0.08s; }
+    .feature-slide.a .feature-body > :nth-child(3),
+    .cw-slide.a .cw-copy > :nth-child(3) { animation-delay: 0.16s; }
+    .feature-slide.a .feature-body > :nth-child(4),
+    .cw-slide.a .cw-copy > :nth-child(4) { animation-delay: 0.24s; }
+    .feature-slide.a .feature-body > :nth-child(n+5),
+    .cw-slide.a .cw-copy > :nth-child(n+5) { animation-delay: 0.32s; }
+  }
+  @keyframes rise {
+    from { opacity: 0; translate: 0 28px; }
+  }
+</style>
+
+<script>
+  (function () {
+    if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    var targets = [
+      ".featured-copy > *", ".cw-head", ".skill-chip", ".skill-orb",
+      ".exp-summary", ".erole", ".epts li", ".exp-stack span",
+      ".ctbox h2", ".ctbox p", ".ctb", ".fsoc", ".footer-quote"
+    ];
+    // On phones the projects are stacked, so reveal them on scroll too
+    if (matchMedia("(max-width: 768px)").matches) {
+      targets.push(".feature-media", ".feature-body > *", ".cw-media", ".cw-copy > *");
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      var order = 0;
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        observer.unobserve(el);
+        el.classList.remove("rv");
+        el.animate(
+          [{ opacity: 0, translate: "0 28px" }, { opacity: 1, translate: "0 0" }],
+          { duration: 600, delay: Math.min(order++ * 80, 480), easing: "ease-out", fill: "backwards" }
+        );
+      });
+    });
+
+    document.querySelectorAll(targets.join(",")).forEach(function (el) {
+      el.classList.add("rv");
+      observer.observe(el);
+    });
+  })();
+</script>
+
   </body>
 </html>
 
